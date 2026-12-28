@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* =====================================================================
+   Rafi's Science Care — Official Poster Theme
+   Deep petrol teal (#042629), metallic rose-gold copper (#d99471),
+   warm ivory cream (#f6efe4), and poster orange (#ff8c00).
+   ===================================================================== */
+
+@theme {
+  --font-bn: "Hind Siliguri", sans-serif;
+  --font-en: "Outfit", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+
+  --color-petrol: #042629;
+  --color-petrol-deep: #031d20;
+  --color-petrol-mid: #063337;
+  --color-petrol-soft: #0a3f44;
+
+  --color-copper: #d99471;
+  --color-copper-light: #f1c7ae;
+  --color-copper-deep: #a85d3f;
+
+  --color-cream: #f6efe4;
+  --color-cream-deep: #ece1cf;
+  --color-inkdark: #132b2f;
+
+  --color-poster-orange: #ff8c00;
+  --color-poster-orange-light: #ffa726;
+
+  --shadow-card-dark: 0 20px 50px -24px rgba(0, 0, 0, 0.65);
+  --shadow-copper-glow: 0 14px 34px -14px rgba(255, 140, 0, 0.45);
+
+  /* Aliases so shared helpers (player, modals) blend in */
+  --color-primary: #d99471;
+  --color-primary-foreground: #10282b;
+  --color-border: rgba(217, 148, 113, 0.22);
+  --color-border-input: rgba(217, 148, 113, 0.32);
+  --color-foreground: #f6efe4;
+  --color-muted-foreground: rgba(246, 239, 228, 0.68);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 1.25rem;
+}
+
+@layer base {
+  * {
+    border-color: rgba(217, 148, 113, 0.2);
+  }
+
+  html {
+    font-family: "Hind Siliguri", "Outfit", sans-serif;
+    scroll-behavior: smooth;
+    background-color: #042629;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #042629;
+    color: #f6efe4;
+    font-family: "Hind Siliguri", "Outfit", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Hind Siliguri", "Outfit", sans-serif;
+    line-height: 1.32;
+  }
+
+  ::selection {
+    background: rgba(217, 148, 113, 0.35);
+    color: #fff;
+  }
+
+  [id] {
+    scroll-margin-top: 5.75rem;
+  }
+}
+
+/* Bengali must never be forced uppercase or stretched with letter-spacing */
+[lang="bn"] {
+  font-family: "Hind Siliguri", sans-serif;
+  letter-spacing: 0 !important;
+}
+.bn-label {
+  font-family: "Hind Siliguri", sans-serif;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.font-bn {
+  font-family: "Hind Siliguri", sans-serif;
+}
+.font-en {
+  font-family: "Outfit", sans-serif;
+}
+.font-serif-en {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+/* Metallic rose-gold copper text (matches poster SCIENCE / tags) */
+@utility text-copper-gradient {
+  background-image: linear-gradient(180deg, #fbe0cf 0%, #f1bfa1 28%, #d28b68 58%, #b56848 86%, #e8b398 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtler horizontal sheen for smaller headlines */
+@utility text-copper-sheen {
+  background-image: linear-gradient(135deg, #f5cbb4 0%, #d99471 52%, #e7b094 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cream card used throughout (matches poster কোর্স ফিচার্স panel) */
+@utility card-cream {
+  background: linear-gradient(180deg, #fbf5ec 0%, #f5ecdc 60%, #efe3d1 100%);
+  color: #132b2f;
+  border: 1px solid rgba(188, 118, 82, 0.3);
+  box-shadow: 0 22px 50px -26px rgba(0, 0, 0, 0.65);
+}
+
+/* Dark elevated panel with warm hairline border */
+@utility card-dark {
+  background: linear-gradient(180deg, rgba(10, 63, 68, 0.68) 0%, rgba(6, 48, 52, 0.88) 100%);
+  border: 1px solid rgba(217, 148, 113, 0.24);
+  box-shadow: 0 24px 54px -30px rgba(0, 0, 0, 0.7);
+}
+
+/* Poster-style copper tab label */
+@utility tab-copper {
+  background: linear-gradient(180deg, #e8ae90 0%, #cc845f 50%, #ab6140 100%);
+  color: #1d120c;
+  border: 1px solid rgba(255, 225, 205, 0.55);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 235, 220, 0.6);
+}
+
+/* Dotted subtle grid / radial backdrop texture */
+.bg-texture-dots {
+  background-image: radial-gradient(rgba(217, 148, 113, 0.12) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Gentle ambient glow */
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.07);
+  }
+}
+.animate-breathe {
+  animation: breathe 11s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-breathe {
+    animation: none !important;
+  }
+}
+
+/* Custom clean YouTube shell */
+.clean-youtube-player {
+  --player-accent: #d99471;
+  --player-text: #f6efe4;
+  --player-dim: rgba(246, 239, 228, 0.8);
+  --player-glass: rgba(4, 38, 41, 0.6);
+  --player-glass-strong: rgba(3, 29, 32, 0.85);
+  --player-line: rgba(246, 239, 228, 0.18);
+  --player-track: rgba(246, 239, 228, 0.28);
+  --player-progress: #d99471;
+  background: #041e21;
+  color: var(--player-text);
+}
+.clean-youtube-player:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+}
+/* Put the YouTube iframe 200% tall, shifted -50% up inside our stage: the middle half is
+   the exact video frame, while YouTube's top title chip and bottom share/logo bar stay hidden. */
+.clean-youtube-player .yt-crop-stage iframe {
+  position: absolute !important;
+  left: 0 !important;
+  top: -50% !important;
+  width: 100% !important;
+  height: 200% !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
+
+.clean-youtube-player:fullscreen {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
